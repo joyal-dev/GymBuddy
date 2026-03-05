@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GymBuddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<main class="app-shell">
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">Fitness Planner</p>
+            <h1 class="logo">Gym<span>Buddy</span></h1>
+        </div>
+        <p class="topbar-note">Build focused routines. Schedule and stay consistent.</p>
+    </header>
+
+    <section class="dashboard-grid">
+        <!-- Goal Setting -->
+        <article class="card">
+            <div class="card-head">
+                <h2>Personalized Goals</h2>
+                <span class="chip">Step 1</span>
+            </div>
+            <p class="card-subtitle">Define what progress means for you.</p>
+
+            <div class="section-box">
+                <p class="section-title">Goal Details</p>
+                <label for="goalType">Goal Type</label>
+                <select id="goalType">
+                    <option value="Muscle Gain">Muscle Gain</option>
+                    <option value="Weight Loss">Weight Loss</option>
+                    <option value="Endurance">Endurance</option>
+                </select>
+
+                <div class="split-fields">
+                    <div>
+                        <label for="targetWeight">Target Weight (kg)</label>
+                        <input type="number" id="targetWeight" placeholder="72">
+                    </div>
+                    <div>
+                        <label for="targetReps">Target Reps</label>
+                        <input type="number" id="targetReps" placeholder="12">
+                    </div>
+                </div>
+            </div>
+
+            <button class="primary-btn" onclick="saveGoal()">Save Goal</button>
+            <p id="goalDisplay"></p>
+        </article>
+
+        <!-- Workout Calendar -->
+        <article class="card">
+            <div class="card-head">
+                <h2>Workout Calendar</h2>
+                <span class="chip">Step 3</span>
+            </div>
+            <p class="card-subtitle">Pick date, time, and assign a saved routine.</p>
+
+            <div class="section-box">
+                <p class="section-title">Schedule Details</p>
+                <label for="workoutDate">Date</label>
+                <input type="date" id="workoutDate">
+                <label for="workoutTime">Time</label>
+                <input type="time" id="workoutTime">
+                <label for="routineSelect">Select Routine</label>
+                <select id="routineSelect"></select>
+            </div>
+
+            <button id="scheduleBtn" class="primary-btn" onclick="scheduleWorkout()">Schedule</button>
+
+            <p class="section-title">Upcoming Workouts</p>
+            <ul id="calendarList"></ul>
+        </article>
+    </section>
+
+    <!-- Routine Builder -->
+    <article class="card routine-card">
+        <div class="card-head">
+            <h2>Routine Builder</h2>
+            <span class="chip">Step 2</span>
+        </div>
+        <p class="card-subtitle">Create advanced routines with targeted training blocks.</p>
+
+        <div class="routine-layout">
+            <div class="section-box">
+                <p class="section-title">Routine Details</p>
+                <label for="routineName">Routine Name</label>
+                <input type="text" id="routineName" placeholder="Push Day Power">
+            </div>
+
+            <div class="section-box advanced-builder">
+                <p class="section-title">Target Muscle Groups</p>
+                <div class="muscle-grid" id="muscleGroupContainer">
+                    <label><input type="checkbox" name="muscleGroup" value="Upper Body">Upper Body</label>
+                    <label><input type="checkbox" name="muscleGroup" value="Back">Back</label>
+                    <label><input type="checkbox" name="muscleGroup" value="Biceps">Biceps</label>
+                    <label><input type="checkbox" name="muscleGroup" value="Chest">Chest</label>
+                    <label><input type="checkbox" name="muscleGroup" value="Shoulders">Shoulders</label>
+                    <label><input type="checkbox" name="muscleGroup" value="Triceps">Triceps</label>
+                    <label><input type="checkbox" name="muscleGroup" value="Core">Core</label>
+                    <label><input type="checkbox" name="muscleGroup" value="Legs">Legs</label>
+                    <label><input type="checkbox" name="muscleGroup" value="Glutes">Glutes</label>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <p class="section-title">Training Settings</p>
+                <label for="trainingStyle">Training Style</label>
+                <select id="trainingStyle">
+                    <option value="Hypertrophy">Hypertrophy</option>
+                    <option value="Strength">Strength</option>
+                    <option value="Fat Loss">Fat Loss</option>
+                    <option value="Endurance">Endurance</option>
+                </select>
+
+                <label for="experienceLevel">Experience Level</label>
+                <select id="experienceLevel">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+
+                <label for="sessionLength">Session Length</label>
+                <select id="sessionLength">
+                    <option value="30">30 mins</option>
+                    <option value="45" selected>45 mins</option>
+                    <option value="60">60 mins</option>
+                    <option value="75">75 mins</option>
+                </select>
+
+                <button class="secondary-btn" onclick="generateExercises()">Generate Exercises</button>
+            </div>
+
+            <div class="section-box">
+                <p class="section-title">Exercise List</p>
+                <label for="routineExercises">Exercises (comma separated)</label>
+                <textarea id="routineExercises" placeholder="Bench Press, Incline Press, Dips"></textarea>
+                <button class="primary-btn" onclick="createRoutine()">Create Routine</button>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <p class="section-title">Quick Templates</p>
+            <div class="button-row">
+                <button class="template-btn" onclick="loadTemplate('fullBody')">Full Body</button>
+                <button class="template-btn" onclick="loadTemplate('strength')">Strength</button>
+                <button class="template-btn" onclick="loadTemplate('fatLoss')">Fat Loss</button>
+            </div>
+        </div>
+
+        <p class="section-title">Saved Routines</p>
+        <ul id="routineList"></ul>
+    </article>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
